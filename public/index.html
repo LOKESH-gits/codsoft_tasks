@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LOKESH B — StudentSphere API</title>
+<meta name="description" content="Smart Student Records. Powerful Academic Management. — LOKESH B" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-mark">LB</div>
+      <div class="brand-text">
+        <div class="name">LOKESH B</div>
+        <div class="sub">StudentSphere</div>
+      </div>
+    </div>
+    <div class="login-title">Sign in to the Command Center</div>
+    <div class="login-tagline">Smart Student Records. Powerful Academic Management.</div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <input class="input" type="email" id="loginEmail" required autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input class="input" type="password" id="loginPassword" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary" id="loginSubmit">Sign In</button>
+      <div class="form-error" id="loginError"></div>
+    </form>
+    <div class="demo-creds">
+      <b>Demo credentials (development only)</b><br />
+      Admin: admin@studentsphere.local / Admin@12345<br />
+      Staff: staff@studentsphere.local / Staff@12345<br />
+      Viewer: viewer@studentsphere.local / Viewer@12345
+    </div>
+    <div style="text-align:center; margin-top:16px;">
+      <button class="btn btn-sm" id="continueViewer" type="button">Continue without login (read-only)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP SHELL ================= -->
+<div class="app" id="appShell" style="display:none;">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">LB</div>
+      <div class="brand-text">
+        <div class="name">LOKESH B</div>
+        <div class="sub">StudentSphere</div>
+      </div>
+    </div>
+
+    <div class="nav-item active" data-view="dashboard"><span class="dot"></span> Dashboard</div>
+    <div class="nav-item" data-view="students"><span class="dot"></span> Students</div>
+    <div class="nav-item" data-view="courses"><span class="dot"></span> Courses</div>
+    <div class="nav-item" data-view="enrollments"><span class="dot"></span> Enrollments</div>
+    <div class="nav-item" data-view="analytics"><span class="dot"></span> Analytics</div>
+    <div class="nav-item" data-view="explorer"><span class="dot"></span> API Explorer</div>
+    <div class="nav-item" data-view="health"><span class="dot"></span> System Health</div>
+    <div class="nav-item" data-view="docs-link"><span class="dot"></span> API Documentation ↗</div>
+
+    <div class="sidebar-footer">
+      Built with precision by<br /><b style="color:var(--text)">LOKESH B</b>
+      <div id="sidebarUser" style="margin-top:8px;"></div>
+      <button class="btn btn-sm" id="logoutBtn" style="margin-top:10px; width:100%;">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <div class="page-sub" id="pageSub">Smart Student Records. Powerful Academic Management.</div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill" id="healthPill"><span class="dot"></span> checking…</span>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" title="Menu">☰</button>
+        <button class="icon-btn" id="themeToggle" title="Toggle theme">◐</button>
+        <button class="icon-btn" id="refreshBtn" title="Refresh">⟳</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="grid grid-4" id="metricCards"></div>
+
+      <div class="grid grid-2 panel">
+        <div class="card">
+          <div class="section-title">Recent Students <span class="eyebrow">Latest 5</span></div>
+          <div class="table-wrap"><table id="recentStudentsTable"><thead><tr><th>Name</th><th>Dept</th><th>Year</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="section-title">Recent Enrollments <span class="eyebrow">Latest 5</span></div>
+          <div class="table-wrap"><table id="recentEnrollmentsTable"><thead><tr><th>Student</th><th>Course</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2 panel">
+        <div class="card">
+          <div class="section-title">Department Distribution</div>
+          <div id="deptDistribution"></div>
+        </div>
+        <div class="card">
+          <div class="section-title">System Health <span class="eyebrow" id="dashHealthEyebrow">—</span></div>
+          <div id="dashHealthBody" style="font-family:var(--font-mono); font-size:12.5px; color:var(--text-muted); line-height:2;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENTS -->
+    <section class="view" id="view-students">
+      <div class="card">
+        <div class="toolbar">
+          <input class="input search-input" id="studentSearch" placeholder="Search by name, email, or student ID…" />
+          <select class="select" id="studentDeptFilter"><option value="">All departments</option></select>
+          <select class="select" id="studentYearFilter"><option value="">All years</option></select>
+          <select class="select" id="studentStatusFilter"><option value="">All statuses</option></select>
+          <button class="btn btn-sm" id="exportStudentsCsv">Export CSV</button>
+          <button class="btn btn-primary btn-sm" id="addStudentBtn">+ Add Student</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Student ID</th><th>Name</th><th>Email</th><th>Department</th><th>Year</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="studentsPagination"></div>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section class="view" id="view-courses">
+      <div class="card">
+        <div class="toolbar">
+          <input class="input search-input" id="courseSearch" placeholder="Search by course name, code, or instructor…" />
+          <select class="select" id="courseDeptFilter"><option value="">All departments</option></select>
+          <button class="btn btn-primary btn-sm" id="addCourseBtn">+ Add Course</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Name</th><th>Dept</th><th>Instructor</th><th>Credits</th><th>Enrolled/Capacity</th><th>Actions</th></tr></thead>
+            <tbody id="coursesTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="coursesPagination"></div>
+      </div>
+    </section>
+
+    <!-- ENROLLMENTS -->
+    <section class="view" id="view-enrollments">
+      <div class="card">
+        <div class="toolbar">
+          <select class="select" id="enrollmentStudentFilter"><option value="">All students</option></select>
+          <select class="select" id="enrollmentCourseFilter"><option value="">All courses</option></select>
+          <select class="select" id="enrollmentStatusFilter"><option value="">All statuses</option></select>
+          <button class="btn btn-primary btn-sm" id="addEnrollmentBtn">+ New Enrollment</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Student</th><th>Course</th><th>Enrolled On</th><th>Attendance</th><th>Grade</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="enrollmentsTableBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="enrollmentsPagination"></div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="view" id="view-analytics">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="section-title">Students by Department</div>
+          <div id="analyticsDeptBars"></div>
+        </div>
+        <div class="card">
+          <div class="section-title">Students by Year</div>
+          <div id="analyticsYearBars"></div>
+        </div>
+      </div>
+      <div class="grid grid-2 panel">
+        <div class="card">
+          <div class="section-title">Most Enrolled Courses</div>
+          <div id="analyticsTopCourses"></div>
+        </div>
+        <div class="card">
+          <div class="section-title">Enrollment Status Breakdown</div>
+          <div id="analyticsEnrollStatus"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- API EXPLORER -->
+    <section class="view" id="view-explorer">
+      <div class="card">
+        <div class="section-title">Interactive API Explorer <span class="eyebrow">Live requests against this API</span></div>
+        <div class="explorer">
+          <div class="explorer-bar">
+            <span class="explorer-dot" style="background:#fb6f6f"></span>
+            <span class="explorer-dot" style="background:#fbbf24"></span>
+            <span class="explorer-dot" style="background:#34d399"></span>
+            <span style="margin-left:8px;">studentsphere:// api-explorer</span>
+          </div>
+          <div class="explorer-body">
+            <div class="explorer-row">
+              <select class="select method-select" id="explorerMethod">
+                <option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option>
+              </select>
+              <input class="input endpoint-input" id="explorerEndpoint" value="/api/students" />
+              <button class="btn btn-primary" id="explorerRun">EXECUTE REQUEST</button>
+            </div>
+            <textarea class="input" id="explorerBody" placeholder='{ "key": "value" }  — JSON request body (for POST/PUT/PATCH)'></textarea>
+            <div class="helper-text">Requests use your current session token automatically when signed in.</div>
+            <div class="explorer-result" id="explorerResult" style="display:none;">
+              <div class="result-meta">
+                <div class="stat"><span class="label">Status</span><span id="explorerStatus">—</span></div>
+                <div class="stat"><span class="label">Response Time</span><span id="explorerTime">—</span></div>
+              </div>
+              <div class="json-view" id="explorerJson"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYSTEM HEALTH -->
+    <section class="view" id="view-health">
+      <div class="grid grid-4">
+        <div class="card metric-card">
+          <div class="metric-icon">●</div>
+          <div class="metric-value" id="healthStatusVal">—</div>
+          <div class="metric-label">API Status</div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-icon">▤</div>
+          <div class="metric-value" id="healthDbVal">—</div>
+          <div class="metric-label">Database</div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-icon">⏱</div>
+          <div class="metric-value" id="healthUptimeVal">—</div>
+          <div class="metric-label">Uptime</div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-icon">◆</div>
+          <div class="metric-value" id="healthVersionVal">—</div>
+          <div class="metric-label">API Version</div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <div class="section-title">Developer Console</div>
+        <div id="devConsole" style="font-family:var(--font-mono); font-size:12.5px; color:var(--text-muted); line-height:2.1;"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<!-- Student modal -->
+<div class="modal-overlay" id="studentModalOverlay">
+  <div class="modal">
+    <div class="modal-header"><h3 id="studentModalTitle">Add Student</h3><button class="modal-close" data-close-modal="studentModalOverlay">✕</button></div>
+    <form id="studentForm">
+      <input type="hidden" id="studentFormId" />
+      <div class="form-grid">
+        <div class="field"><label>Student ID</label><input class="input" id="sf_studentId" required /></div>
+        <div class="field"><label>Status</label>
+          <select class="select" id="sf_status">
+            <option value="active">Active</option><option value="inactive">Inactive</option>
+            <option value="graduated">Graduated</option><option value="suspended">Suspended</option>
+          </select>
+        </div>
+        <div class="field"><label>First Name</label><input class="input" id="sf_firstName" required /></div>
+        <div class="field"><label>Last Name</label><input class="input" id="sf_lastName" required /></div>
+        <div class="field full"><label>Email</label><input class="input" type="email" id="sf_email" required /></div>
+        <div class="field"><label>Phone</label><input class="input" id="sf_phone" /></div>
+        <div class="field"><label>Department</label>
+          <select class="select" id="sf_department" required></select>
+        </div>
+        <div class="field"><label>Year</label><input class="input" type="number" min="1" max="6" id="sf_year" required /></div>
+        <div class="field"><label>Semester</label><input class="input" type="number" min="1" max="12" id="sf_semester" required /></div>
+        <div class="field full"><label>Address</label><input class="input" id="sf_address" /></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close-modal="studentModalOverlay">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Student</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Course modal -->
+<div class="modal-overlay" id="courseModalOverlay">
+  <div class="modal">
+    <div class="modal-header"><h3 id="courseModalTitle">Add Course</h3><button class="modal-close" data-close-modal="courseModalOverlay">✕</button></div>
+    <form id="courseForm">
+      <input type="hidden" id="courseFormId" />
+      <div class="form-grid">
+        <div class="field"><label>Course Code</label><input class="input" id="cf_courseCode" required /></div>
+        <div class="field"><label>Credits</label><input class="input" type="number" min="1" id="cf_credits" required /></div>
+        <div class="field full"><label>Course Name</label><input class="input" id="cf_courseName" required /></div>
+        <div class="field"><label>Department</label><select class="select" id="cf_department" required></select></div>
+        <div class="field"><label>Capacity</label><input class="input" type="number" min="1" id="cf_capacity" required /></div>
+        <div class="field full"><label>Instructor</label><input class="input" id="cf_instructor" required /></div>
+        <div class="field full"><label>Description</label><input class="input" id="cf_description" /></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close-modal="courseModalOverlay">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Course</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Enrollment modal -->
+<div class="modal-overlay" id="enrollmentModalOverlay">
+  <div class="modal">
+    <div class="modal-header"><h3 id="enrollmentModalTitle">New Enrollment</h3><button class="modal-close" data-close-modal="enrollmentModalOverlay">✕</button></div>
+    <form id="enrollmentForm">
+      <input type="hidden" id="enrollmentFormId" />
+      <div class="form-grid">
+        <div class="field full"><label>Student</label><select class="select" id="ef_studentId" required></select></div>
+        <div class="field full"><label>Course</label><select class="select" id="ef_courseId" required></select></div>
+        <div class="field"><label>Attendance (%)</label><input class="input" type="number" min="0" max="100" id="ef_attendance" /></div>
+        <div class="field"><label>Grade</label><input class="input" id="ef_grade" placeholder="A+, A, B+…" /></div>
+        <div class="field full"><label>Status</label>
+          <select class="select" id="ef_status">
+            <option value="enrolled">Enrolled</option><option value="completed">Completed</option><option value="dropped">Dropped</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close-modal="enrollmentModalOverlay">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Enrollment</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Confirm delete modal -->
+<div class="modal-overlay" id="confirmModalOverlay">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-header"><h3>Confirm Deletion</h3><button class="modal-close" data-close-modal="confirmModalOverlay">✕</button></div>
+    <p style="font-size:13.5px; color:var(--text-muted);" id="confirmMessage">Are you sure? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn" data-close-modal="confirmModalOverlay">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

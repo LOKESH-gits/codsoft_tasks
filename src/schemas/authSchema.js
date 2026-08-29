@@ -1,0 +1,16 @@
+// Auth validation schemas — LOKESH B / StudentSphere API
+const { z } = require('zod');
+
+const registerSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters').max(100),
+  email: z.string().email('Invalid email address'),
+  password: z.string().min(8, 'Password must be at least 8 characters'),
+  role: z.enum(['ADMIN', 'STAFF', 'VIEWER']).optional().default('VIEWER'),
+});
+
+const loginSchema = z.object({
+  email: z.string().email('Invalid email address'),
+  password: z.string().min(1, 'Password is required'),
+});
+
+module.exports = { registerSchema, loginSchema };
