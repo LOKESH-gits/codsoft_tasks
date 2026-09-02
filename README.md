@@ -1,6 +1,6 @@
 🚀 LOKESH B — Backend Development Internship
 
-Welcome to my Backend Development Internship Projects repository.
+Welcome to my Backend Development Projects repository.
 
 This repository contains the backend-focused projects I developed as part of my internship journey, demonstrating practical implementation of REST APIs, database management, authentication, CRUD operations, validation, server-side logic, and modern web application architecture.
 
