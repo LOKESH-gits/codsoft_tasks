@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QUIZORA — Intelligent Online Assessment Platform | Built by LOKESH B</title>
+<meta name="description" content="QUIZORA — a secure, intelligent online quiz and assessment platform. Built by LOKESH B." />
+
+<!-- Tailwind CDN (JIT — no build step needed). This is the ONLY external
+     network request the page makes for styling; if it's blocked, the app
+     still mounts and functions, just unstyled. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
+  };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  html, body { margin: 0; padding: 0; background: #020617; }
+  #root { min-height: 100vh; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgba(139,124,255,0.35); border-radius: 999px; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .animate-spin { animation: spin 1s linear infinite; }
+  @media print {
+    body * { visibility: hidden; }
+    #certificate-print, #certificate-print * { visibility: visible; }
+    #certificate-print { position: absolute; left: 0; top: 0; width: 100%; }
+  }
+  #boot-fallback {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px; color: #94a3b8; font-family: system-ui, sans-serif; font-size: 14px;
+    background: #020617; text-align: center; padding: 24px;
+  }
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="boot-fallback">
+    <div style="width:28px;height:28px;border:2px solid #8b7cff;border-top-color:transparent;border-radius:50%;animation:spin 1s linear infinite;"></div>
+    <p>Loading QUIZORA…</p>
+  </div>
+</div>
+
+<!--
+  Artifact Demo Mode:
+  Authentication and persistence are simulated locally in this browser
+  (see the storage shim below, backed by localStorage). For a production
+  deployment, replace this shim and the simulated api layer inside the
+  bundled app with real calls to a Node.js + Express + MongoDB backend.
+-->
+<script>
+  (function () {
+    function nsKey(key, shared) { return (shared ? "shared:" : "local:") + key; }
+    window.storage = {
+      async get(key, shared) {
+        const raw = localStorage.getItem(nsKey(key, shared));
+        if (raw === null) throw new Error("QUIZORA storage: key not found — " + key);
+        return { key: key, value: raw, shared: !!shared };
+      },
+      async set(key, value, shared) {
+        localStorage.setItem(nsKey(key, shared), value);
+        return { key: key, value: value, shared: !!shared };
+      },
+      async delete(key, shared) {
+        localStorage.removeItem(nsKey(key, shared));
+        return { key: key, deleted: true, shared: !!shared };
+      },
+      async list(prefix, shared) {
+        const ns = shared ? "shared:" : "local:";
+        const full = ns + (prefix || "");
+        const keys = Object.keys(localStorage)
+          .filter(function (k) { return k.indexOf(full) === 0; })
+          .map(function (k) { return k.slice(ns.length); });
+        return { keys: keys, prefix: prefix, shared: !!shared };
+      }
+    };
+
+    // Visible failure instead of a silent blank screen if something
+    // still goes wrong (e.g. a very old browser).
+    window.addEventListener("error", function (e) {
+      var el = document.getElementById("boot-fallback");
+      if (el) {
+        el.innerHTML = '<p style="color:#fca5a5;max-width:320px;">Something went wrong loading QUIZORA:<br><span style="font-family:monospace;font-size:12px;">' +
+          (e.message || "unknown error") + '</span></p>';
+      }
+    });
+  })();
+</script>
+
+<!-- The entire app — React, ReactDOM, and every component — is bundled
+     into this one local file. No CDN, no import map, nothing else to load. -->
+<script src="bundle.js"></script>
+</body>
+</html>
