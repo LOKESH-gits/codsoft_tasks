@@ -175,20 +175,28 @@ Development Tools
 
 ---
 
-📁 Repository Structure
+## 📁 Repository Structure
 
+```text
 codsoft_tasks/
 │
-├── README.md
+├── 📄 README.md
 │
-├── project-1/
-│   └── studentsphere-api/
+├── 📂 project-1/
+│   └── 📂 studentsphere-api/
+│       ├── 🎓 Student Record Management API
+│       └── REST API • Database • Authentication
 │
-├── project-2/
-│   └── lokesh-nexus-contact-manager/
+├── 📂 project-2/
+│   └── 📂 lokesh-nexus-contact-manager/
+│       ├── 👥 Contact Management System
+│       └── CRUD • Authentication • API Integration
 │
-└── project-3/
-    └── QUIZORA-Standalone/
+└── 📂 project-3/
+    └── 📂 QUIZORA-Standalone/
+        ├── 🧠 Online Quiz System
+        └── Quiz • Questions • Results
+
 
 ---
 
