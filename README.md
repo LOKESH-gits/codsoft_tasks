@@ -8,7 +8,8 @@ Each project focuses on solving a different real-world problem while applying ba
 
 ---
 
-📂 Projects
+## 📂 Projects
+
 
 #| Project
     | Description
@@ -16,6 +17,12 @@ Each project focuses on solving a different real-world problem while applying ba
 01| 🎓 Student Record Management API| API for managing student academic records, courses, and enrollments| REST API & Database
 02| 👥 Contact Management System| Application for securely managing and organizing user contacts| CRUD & Authentication
 03| 🧠 Online Quiz System| Interactive system for conducting quizzes and calculating results| Backend Logic & Data Handling
+| # | Project | Description | Technologies |
+|---|---|---|---|
+| 01 | 🎓 [Student Record Management API](./project-1/studentsphere-api/) | API for managing students, courses, and enrollments | Node.js • Express.js • REST API • Database |
+| 02 | 👥 [Contact Management System](./project-2/lokesh-nexus-contact-manager/) | Secure system for managing and organizing contacts | Node.js • Express.js • CRUD • Authentication |
+| 03 | 🧠 [Online Quiz System](./project-3/QUIZORA-Standalone/) | Interactive system for quizzes, questions, and results | HTML • CSS • JavaScript • Quiz Logic |
+ (Improve project documentation)
 
 ---
 
