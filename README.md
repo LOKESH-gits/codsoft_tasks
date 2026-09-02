@@ -10,7 +10,9 @@ Each project focuses on solving a different real-world problem while applying ba
 
 📂 Projects
 
-#| Project| Description| Primary Focus
+#| Project
+    | Description
+       | Primary Focus
 01| 🎓 Student Record Management API| API for managing student academic records, courses, and enrollments| REST API & Database
 02| 👥 Contact Management System| Application for securely managing and organizing user contacts| CRUD & Authentication
 03| 🧠 Online Quiz System| Interactive system for conducting quizzes and calculating results| Backend Logic & Data Handling
