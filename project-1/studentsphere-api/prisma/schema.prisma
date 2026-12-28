@@ -1,3 +1,4 @@
+
 // StudentSphere API — Prisma Schema
 // LOKESH B
 
@@ -10,31 +11,12 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Role {
-  ADMIN
-  STAFF
-  VIEWER
-}
-
-enum StudentStatus {
-  active
-  inactive
-  graduated
-  suspended
-}
-
-enum EnrollmentStatus {
-  enrolled
-  completed
-  dropped
-}
-
 model User {
   id        String   @id @default(uuid())
   name      String
   email     String   @unique
   password  String
-  role      Role     @default(VIEWER)
+  role      String   @default("VIEWER")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -42,11 +24,11 @@ model User {
 }
 
 model Student {
-  id          String        @id @default(uuid())
-  studentId   String        @unique
+  id          String   @id @default(uuid())
+  studentId   String   @unique
   firstName   String
   lastName    String
-  email       String        @unique
+  email       String   @unique
   phone       String?
   dateOfBirth DateTime?
   gender      String?
@@ -54,9 +36,9 @@ model Student {
   year        Int
   semester    Int
   address     String?
-  status      StudentStatus @default(active)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   enrollments Enrollment[]
 
@@ -85,15 +67,15 @@ model Course {
 }
 
 model Enrollment {
-  id             String           @id @default(uuid())
+  id             String   @id @default(uuid())
   studentId      String
   courseId       String
-  enrollmentDate DateTime         @default(now())
+  enrollmentDate DateTime @default(now())
   grade          String?
-  attendance     Float            @default(0)
-  status         EnrollmentStatus @default(enrolled)
-  createdAt      DateTime         @default(now())
-  updatedAt      DateTime         @updatedAt
+  attendance     Float    @default(0)
+  status         String   @default("enrolled")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 
   student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
   course  Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
