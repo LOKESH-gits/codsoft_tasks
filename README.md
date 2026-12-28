@@ -237,3 +237,17 @@ Fullstack Developer
 «Building practical solutions while continuously learning and improving software development skills.»
 
 
+
+## 🚀 Live Project Links
+
+Explore the three deployed CodSoft projects:
+
+| Project | Live Demo |
+|---|---|
+| StudentSphere API | [Open StudentSphere](https://loki-eduvault.onrender.com) |
+| Nexus Contact Manager | [Open Nexus](https://loki-connections.onrender.com) |
+| QUIZORA | [Open QUIZORA](https://loki-testify.netlify.app) |
+
+**Developer:** LOKESH B
+
+**Repository:** [codsoft_tasks](https://github.com/LOKESH-gits/codsoft_tasks)
